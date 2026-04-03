@@ -24,6 +24,15 @@ struct Net {
     void addVertical(int x, int y_bottom, int y_top);   // 這裡只寫宣告
 };
 
+struct TrackRecord {
+    int column;       // 發生擴張的 Column 索引
+    int pin_id;       // 觸發擴張的 Pin ID (0 代表防火牆)
+    string pin_type;  // "Top", "Bottom" 或 "Firewall"
+    int y_index;      // 該軌道被插入後的最終 Y 座標
+    int total_tracks; // 插入後的總軌道數
+};
+
+
 struct ChannelState {
     double alpha, beta, gamma, delta;
     vector<int> top_pins;
@@ -36,4 +45,14 @@ struct ChannelState {
     int unconnected_bot = 0;
     map<pair<int, int>, int> current_coupling_len;
 
+    //debug用
+    // 【新增】：用來記錄每條軌道生成的歷史次序與原因
+    vector<string> track_origins;
+    vector<TrackRecord> track_history; // 用來存放所有軌道生成記錄
+};
+
+// DataTypes.h
+struct RouterParams {
+    int snc;                  // Step 3: 向前預測的視距
+    int long_net_threshold;   // Step 1: 判定是否為長途 Net 的標準
 };
